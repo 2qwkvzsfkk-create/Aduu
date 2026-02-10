@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>愛してる — Horses Background</title>
+
+  <!-- Use a Japanese-capable font; fallback to system fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-image: url('IMAGE_URL'); /* <-- replace IMAGE_URL with your chosen image URL */
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .hero {
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), /* dark overlay for readability */
+        var(--bg-image);
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+    }
+
+    /* soft vignette to keep focus in center */
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.25) 100%);
+    }
+
+    .text {
+      position:relative; /* above overlay */
+      color: #fff;
+      text-shadow:
+        0 2px 6px rgba(0,0,0,0.6),
+        0 8px 30px rgba(0,0,0,0.45);
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      transform: translateY(0);
+    }
+
+    .main-heart {
+      font-size: clamp(48px, 14vw, 160px); /* responsive size */
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+    }
+
+    .sub {
+      margin-top: 0.6rem;
+      font-size: clamp(14px, 2.6vw, 22px);
+      opacity: 0.92;
+    }
+
+    /* small, tasteful animation */
+    @keyframes pulse {
+      0% { transform: scale(1);  opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.98; }
+      100% { transform: scale(1);  opacity: 1; }
+    }
+    .main-heart { animation: pulse 4s ease-in-out infinite; }
+
+    /* accessibility: reduce motion respect */
+    @media (prefers-reduced-motion: reduce) {
+      .main-heart { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" role="img" aria-label="Background: horses">
+    <div class="text" aria-hidden="false">
+      <div class="main-heart">愛してる</div>
+      <div class="sub">（Aishiteru — I love you）</div>
+    </div>
+  </section>
+</body>
+</html>
